@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  /* =====================================================
+     ANIMORA SIGNATURE — LOGO-DERIVED DESIGN TOKENS
+     Source: Official Fox & Laurel Crest Logo
+     ===================================================== */
+  --animora-forest: #0E3422;
+  --animora-deep: #092217;
+  --animora-leaf: #3CA328;
+  --animora-leaf-soft: #2E7D20;
+  --animora-sage: #D7EEC3;
+  --animora-sage-muted: #C4DFB2;
+  --animora-amber: #D96B0D;
+  --animora-gold: #C6A56B;
+  --animora-gold-soft: #DCC394;
+
+  --animora-ivory: #F7F4ED;
+  --animora-sand: #EDE6D8;
+  --animora-offwhite: #FCFBF8;
+  --animora-ink: #1A211D;
+  --animora-ink-muted: #505B55;
+
+  /* Borders & Surfaces */
+  --animora-border: rgba(14, 52, 34, 0.12);
+  --animora-border-strong: rgba(14, 52, 34, 0.22);
+  --animora-surface-elevated: rgba(252, 251, 248, 0.88);
+  --animora-surface-dark: rgba(9, 34, 23, 0.94);
+
+  /* Radii & Shadows */
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --radius-control: 10px;
+  --shadow-editorial: 0 12px 32px -12px rgba(9, 34, 23, 0.10), 0 2px 6px rgba(9, 34, 23, 0.04);
+  --shadow-hover: 0 24px 48px -16px rgba(9, 34, 23, 0.16), 0 4px 12px rgba(9, 34, 23, 0.05);
+  --shadow-floating: 0 20px 56px -14px rgba(9, 34, 23, 0.28);
+
+  /* Motion & Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 260ms var(--ease-editorial);
+}
+
+@theme {
+  --color-forest: var(--animora-forest);
+  --color-deep: var(--animora-deep);
+  --color-leaf: var(--animora-leaf);
+  --color-sage: var(--animora-sage);
+  --color-amber: var(--animora-amber);
+  --color-gold: var(--animora-gold);
+  --color-ivory: var(--animora-ivory);
+  --color-sand: var(--animora-sand);
+  --color-charcoal: var(--animora-ink);
+  --color-offwhite: var(--animora-offwhite);
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--animora-ivory);
+    color: var(--animora-ink);
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--animora-ivory);
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: "Playfair Display", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-card {
+  background-color: var(--animora-offwhite);
+  border: 1px solid var(--animora-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-editorial);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.editorial-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(198, 165, 107, 0.45);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--animora-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 52, 34, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 52, 34, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
